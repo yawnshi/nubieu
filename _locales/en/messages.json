@@ -1,0 +1,20 @@
+{
+  "extDescription": {
+    "message": "Switch between your most recently used tabs with keyboard shortcuts (Alt+Q / Alt+S). Private by design."
+  },
+  "actionTitle": {
+    "message": "Nubieu — Last Tab Switcher"
+  },
+  "cmdQuickSwitch": {
+    "message": "Quick switch to last used tab (Alt+Q)"
+  },
+  "cmdCycleBackward": {
+    "message": "Cycle backward through recent tabs (Alt+S)"
+  },
+  "cmdCycleForward": {
+    "message": "Cycle forward through recent tabs (Alt+Shift+S)"
+  },
+  "cmdQuickSwitchWindow": {
+    "message": "Quick switch within current window (Alt+Shift+Q)"
+  }
+}

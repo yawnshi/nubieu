@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nubieu</title>
+  <link rel="stylesheet" href="../shared/ui.css">
+</head>
+<body class="popup-page">
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="../../icons/icon-32.png" width="28" height="28" alt="Nubieu">
+        <h1 class="brand-title">
+          Nubieu
+          <span id="versionLabel" class="version">v1.0.0</span>
+        </h1>
+      </div>
+    </header>
+
+    <div class="actions-row">
+      <button id="switchNowBtn" type="button" class="btn btn-primary">
+        Switch to Last Tab
+      </button>
+      <button id="shortcutsBtn" type="button" class="btn btn-secondary">
+        Shortcuts
+      </button>
+    </div>
+
+    <section class="card" aria-labelledby="stackHeading">
+      <div class="card-header">
+        <h2 id="stackHeading" class="card-title">Recent Tabs</h2>
+        <span id="statsLabel" class="card-meta">0 tabs</span>
+      </div>
+      <div id="stackList" class="stack-list"></div>
+    </section>
+
+    <section class="card" aria-labelledby="shortcutsHeading">
+      <div class="card-header">
+        <h2 id="shortcutsHeading" class="card-title">Keyboard Shortcuts</h2>
+      </div>
+      <div id="shortcutList" class="shortcut-list"></div>
+    </section>
+
+    <section class="card" aria-labelledby="settingsHeading">
+      <div class="card-header">
+        <h2 id="settingsHeading" class="card-title">Settings</h2>
+        <span id="statusToast" class="status-toast" role="status" aria-live="polite"></span>
+      </div>
+
+      <div class="settings-group">
+        <div class="field-row">
+          <label class="field-title" for="scopeSelect">Switch scope</label>
+          <select id="scopeSelect" class="control-select">
+            <option value="all">All Windows</option>
+            <option value="window">Current Window</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <label class="field-title" for="iconActionSelect">Toolbar icon click</label>
+          <select id="iconActionSelect" class="control-select">
+            <option value="popup">Open Popup</option>
+            <option value="quick_switch">Quick Switch</option>
+          </select>
+        </div>
+
+        <label class="checkbox-row" for="focusOnCloseToggle">
+          <span class="field-title">Focus last used tab on close</span>
+          <input id="focusOnCloseToggle" type="checkbox">
+        </label>
+
+        <label class="checkbox-row" for="showBadgeToggle">
+          <span class="field-title">Show cycle position badge</span>
+          <input id="showBadgeToggle" type="checkbox">
+        </label>
+
+        <label class="checkbox-row" for="nonNormalToggle">
+          <span class="field-title">Include popup/app windows</span>
+          <input id="nonNormalToggle" type="checkbox">
+        </label>
+
+        <div class="range-field">
+          <div class="range-header">
+            <label class="field-title" for="fastTimeoutRange">Quick switch window</label>
+            <span id="fastTimeoutValue" class="range-value">250 ms</span>
+          </div>
+          <input id="fastTimeoutRange" type="range" min="100" max="800" step="50" value="250">
+        </div>
+
+        <div class="range-field">
+          <div class="range-header">
+            <label class="field-title" for="slowTimeoutRange">Cycle commit window</label>
+            <span id="slowTimeoutValue" class="range-value">1500 ms</span>
+          </div>
+          <input id="slowTimeoutRange" type="range" min="500" max="3000" step="100" value="1500">
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="resetBtn" type="button" class="btn btn-ghost">Reset defaults</button>
+      <button id="optionsBtn" type="button" class="btn btn-ghost">Options</button>
+    </footer>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
